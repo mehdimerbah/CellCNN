@@ -2,7 +2,7 @@
 
 ## NK exploratory analysis
 
-The workspace contains 20 gated NK flow-cytometry samples with binary sample labels and 37 selected markers. The exploratory workflow subsamples cells per file, applies `arcsinh(x / 5)` and standardizes marker values. It uses PCA for dimensionality reduction, t-SNE and UMAP for visualization, and k-means, Ward hierarchical clustering and Leiden for clustering. Silhouette, Davies–Bouldin and Calinski–Harabasz are internal cluster diagnostics.
+The workspace contains 20 gated NK flow-cytometry samples with binary sample labels and 37 selected markers. The bundled manifests describe the inputs. The local NK FCS files emit offset warnings under FlowIO, and the loader uses its offset-recovery mode. The exploratory workflow subsamples cells per file, applies `arcsinh(x / 5)` and standardizes marker values. It uses PCA for dimensionality reduction, t-SNE and UMAP for visualization, and k-means, Ward hierarchical clustering and Leiden for clustering. Silhouette, Davies–Bouldin and Calinski–Harabasz are internal cluster diagnostics.
 
 ## NK phenotype prediction
 

@@ -569,11 +569,9 @@ def plot_tsne_grid(z, x, fig_path, labels=None, fig_size=(9, 9), g_j=7,
     fig.clf()
     grid = ImageGrid(fig, 111,
                      nrows_ncols=(g_i, g_j),
-                     ngrids=None if ncol % g_j == 0 else ncol,
                      aspect=True,
                      direction="row",
                      axes_pad=(0.15, 0.5),
-                     add_all=True,
                      label_mode="1",
                      share_all=True,
                      cbar_location="top",
@@ -591,9 +589,12 @@ def plot_tsne_grid(z, x, fig_path, labels=None, fig_size=(9, 9), g_j=7,
         # sns.kdeplot(z[:, 0], z[:, 1], colors='gray', cmap=None, linewidths=0.5)
         im = ax.scatter(z[:, 0], z[:, 1], s=point_size, marker='o', c=x[:, seq_index],
                         cmap=cm.jet, alpha=0.5, edgecolors='face', vmin=vmin, vmax=vmax)
-        ax.cax.colorbar(im)
+        fig.colorbar(im, cax=ax.cax, orientation="horizontal")
         clean_axis(ax)
         ax.grid(False)
+    for ax in grid.axes_all[ncol:]:
+        ax.set_visible(False)
+        ax.cax.set_visible(False)
     plt.savefig('.'.join([fig_path, suffix]), format=suffix)
     plt.clf()
     plt.close()
@@ -604,17 +605,15 @@ def plot_tsne_selection_grid(z_pos, x_pos, z_neg, vmin, vmax, fig_path,
     ncol = x_pos.shape[1]
     g_i = ncol // g_j if (ncol % g_j == 0) else ncol // g_j + 1
     if labels is None:
-        labels = [str(a) for a in np.range(ncol)]
+        labels = [str(a) for a in range(ncol)]
 
     fig = plt.figure(figsize=fig_size)
     fig.clf()
     grid = ImageGrid(fig, 111,
                      nrows_ncols=(g_i, g_j),
-                     ngrids=None if ncol % g_j == 0 else ncol,
                      aspect=True,
                      direction="row",
                      axes_pad=(0.15, 0.5),
-                     add_all=True,
                      label_mode="1",
                      share_all=True,
                      cbar_location="top",
@@ -632,9 +631,12 @@ def plot_tsne_selection_grid(z_pos, x_pos, z_neg, vmin, vmax, fig_path,
                    alpha=0.5, edgecolors='face')
         im = ax.scatter(z_pos[:, 0], z_pos[:, 1], s=s, marker='o', c=a, cmap=cm.jet,
                         edgecolors='face', vmin=vmin[seq_index], vmax=vmax[seq_index])
-        ax.cax.colorbar(im)
+        fig.colorbar(im, cax=ax.cax, orientation="horizontal")
         clean_axis(ax)
         ax.grid(False)
+    for ax in grid.axes_all[ncol:]:
+        ax.set_visible(False)
+        ax.cax.set_visible(False)
     plt.savefig('.'.join([fig_path, suffix]), format=suffix)
     plt.clf()
     plt.close()

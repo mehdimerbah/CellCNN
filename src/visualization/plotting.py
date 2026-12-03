@@ -584,11 +584,9 @@ def plot_tsne_grid(z, x, fig_path, labels=None, fig_size=(9, 9), g_j=7,
     fig.clf()
     grid = ImageGrid(fig, 111,
                      nrows_ncols=(g_i, g_j),
-                     ngrids=None if ncol % g_j == 0 else ncol,
                      aspect=True,
                      direction="row",
                      axes_pad=(0.15, 0.5),
-                     add_all=True,
                      label_mode="1",
                      share_all=True,
                      cbar_location="top",
@@ -608,6 +606,9 @@ def plot_tsne_grid(z, x, fig_path, labels=None, fig_size=(9, 9), g_j=7,
         fig.colorbar(im, cax=ax.cax, orientation="horizontal")
         clean_axis(ax)
         ax.grid(False)
+    for ax in grid.axes_all[ncol:]:
+        ax.set_visible(False)
+        ax.cax.set_visible(False)
     plt.savefig('.'.join([fig_path, suffix]), format=suffix)
     plt.clf()
     plt.close()
@@ -651,11 +652,9 @@ def plot_tsne_selection_grid(z_pos, x_pos, z_neg, vmin, vmax, fig_path,
     fig.clf()
     grid = ImageGrid(fig, 111,
                      nrows_ncols=(g_i, g_j),
-                     ngrids=None if ncol % g_j == 0 else ncol,
                      aspect=True,
                      direction="row",
                      axes_pad=(0.15, 0.5),
-                     add_all=True,
                      label_mode="1",
                      share_all=True,
                      cbar_location="top",
@@ -676,6 +675,9 @@ def plot_tsne_selection_grid(z_pos, x_pos, z_neg, vmin, vmax, fig_path,
         fig.colorbar(im, cax=ax.cax, orientation="horizontal")
         clean_axis(ax)
         ax.grid(False)
+    for ax in grid.axes_all[ncol:]:
+        ax.set_visible(False)
+        ax.cax.set_visible(False)
     plt.savefig('.'.join([fig_path, suffix]), format=suffix)
     plt.clf()
     plt.close()
