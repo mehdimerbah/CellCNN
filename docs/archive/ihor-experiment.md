@@ -37,7 +37,7 @@ python main.py --ncell 500 \
 The training involves the following optimization approach:
 
 - **Training/Validation Split**: The dataset is split into training and test sets, with a portion of the data held out for validation during training.
-  
+
 - **Subset Sampling**: A random or biased selection of subsets is generated. This is determined by `--nsubset 1000`, meaning 1000 multi-cell input subsets are generated from the dataset for training.
 
 - **Cross-Validation**: The model likely uses cross-validation (e.g., Stratified K-Fold) to split the training data into multiple folds, optimizing across these folds.
@@ -91,13 +91,13 @@ The training involves the following optimization approach:
 
 # Model Evaluation Results
 
-**Test accuracy:** 0.7518  
-**Balanced test accuracy:** 0.8014  
-**Precision:** 0.6017  
-**Recall:** 1.0000  
-**F1-score:** 0.7513  
-**Matthews Correlation Coefficient:** 0.6022  
-**Test ROC AUC:** 0.9821  
+**Test accuracy:** 0.7518
+**Balanced test accuracy:** 0.8014
+**Precision:** 0.6017
+**Recall:** 1.0000
+**F1-score:** 0.7513
+**Matthews Correlation Coefficient:** 0.6022
+**Test ROC AUC:** 0.9821
 
 ## Test Confusion Matrix:
 |     | Predicted 0 | Predicted 1 |
@@ -111,12 +111,12 @@ The training involves the following optimization approach:
 | 0     | 1.00      | 0.60   | 0.75     | 5000    |
 | 1     | 0.60      | 1.00   | 0.75     | 3000    |
 
-**Overall Accuracy:** 0.75  
-**Macro Average Precision:** 0.80  
-**Macro Average Recall:** 0.80  
-**Macro Average F1-Score:** 0.75  
-**Weighted Average Precision:** 0.85  
-**Weighted Average Recall:** 0.75  
+**Overall Accuracy:** 0.75
+**Macro Average Precision:** 0.80
+**Macro Average Recall:** 0.80
+**Macro Average F1-Score:** 0.75
+**Weighted Average Precision:** 0.85
+**Weighted Average Recall:** 0.75
 **Weighted Average F1-Score:** 0.75
 
 
@@ -136,4 +136,3 @@ The training involves the following optimization approach:
 - **`nfilter`**: 8
 - **`learning_rate`**: 0.0059957045268639346
 - **`maxpool_percentage`**: 100.0
-

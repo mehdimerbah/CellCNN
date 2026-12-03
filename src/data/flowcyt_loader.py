@@ -354,7 +354,7 @@ if __name__ == '__main__':
     # Test the loader
     logging.basicConfig(level=logging.INFO)
 
-    raw_dir = '/home/mem/research/CellCNN/data/flowcyt/raw'
+    raw_dir = 'data/flowcyt/raw'
 
     # Load one case
     X, y = load_flowcyt_case(raw_dir, 1, max_cells_per_type=1000)
