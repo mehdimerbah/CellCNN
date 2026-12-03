@@ -1,0 +1,6 @@
+,T_cells,B_cells,Monocytes,Mast_cells,HSPCs
+T_cells,57139,0,23,3,23
+B_cells,0,35921,68,2,25
+Monocytes,5,40,40877,17,82
+Mast_cells,0,0,0,684,2
+HSPCs,10,52,68,57,31577

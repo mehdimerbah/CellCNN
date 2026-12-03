@@ -110,11 +110,24 @@ def combine_samples(data_list, sample_id):
 
 
 def keras_param_vector(params):
-    W = np.squeeze(params[0])
+    # W shape is (1, nmark, nfilter) from Conv1D
+    W = params[0]
+    # Remove batch dimension but keep filter dimension even if nfilter=1
+    if W.ndim == 3:
+        W = W[0]  # (nmark, nfilter)
+    # Ensure 2D even for single filter
+    if W.ndim == 1:
+        W = W.reshape(-1, 1)
     b = params[1]
     W_out = params[2]
+    # Ensure b and W_out are 2D
+    if b.ndim == 1:
+        b = b.reshape(-1, 1)
+    if W_out.ndim == 1:
+        W_out = W_out.reshape(-1, 1)
     # store the (convolutional weights + biases + output weights) per filter
-    W_tot = np.hstack([W.T, b.reshape(-1, 1), W_out])
+    # W.T: (nfilter, nmark), b: (nfilter, 1), W_out: (nfilter, nclass)
+    W_tot = np.hstack([W.T, b, W_out])
     return W_tot
 
 
