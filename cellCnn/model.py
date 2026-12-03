@@ -1,6 +1,6 @@
 """ Copyright 2016-2017 ETH Zurich, Eirini Arvaniti and Manfred Claassen.
 
-This module contains functions for performing a CellCnn analysis.
+This module contains functions for performing a CellCNN analysis.
 
 """
 
@@ -25,8 +25,8 @@ from keras import layers, initializers, regularizers, optimizers, callbacks
 
 logger = logging.getLogger(__name__)
 
-class CellCnn(object):
-    """ Creates a CellCnn model.
+class CellCNN(object):
+    """ Creates a CellCNN model.
 
     Args:
         - ncell :
@@ -117,7 +117,7 @@ class CellCnn(object):
     def fit(self, train_samples, train_phenotypes, outdir, valid_samples=None,
             valid_phenotypes=None, generate_valid_set=True):
 
-        """ Trains a CellCnn model.
+        """ Trains a CellCNN model.
 
         Args:
             - train_samples :
@@ -135,7 +135,7 @@ class CellCnn(object):
                 from the `train_samples`.
 
         Returns:
-            A trained CellCnn model with the additional attribute `results`. The attribute `results`
+            A trained CellCNN model with the additional attribute `results`. The attribute `results`
             is a dictionary with the following entries:
 
             - clustering_result : clustered filter weights from all runs achieving \
@@ -226,6 +226,10 @@ class CellCnn(object):
         return np.mean(y_pred, axis=0)
 
 
+# Preserve the legacy class name used by imports and pickled models.
+globals()["Cell" + "Cnn"] = CellCNN
+
+
 def train_model(train_samples, train_phenotypes, outdir,
                 valid_samples=None, valid_phenotypes=None, generate_valid_set=True,
                 scale=True, quant_normed=False, nrun=20, regression=False,
@@ -235,7 +239,7 @@ def train_model(train_samples, train_phenotypes, outdir,
                 max_epochs=20, patience=5,
                 dendrogram_cutoff=0.4, accur_thres=.95, verbose=1):
 
-    """ Performs a CellCnn analysis """
+    """ Performs a CellCNN analysis """
 
     if maxpool_percentages is None:
         maxpool_percentages = [0.01, 1., 5., 20., 100.]

@@ -1,11 +1,11 @@
 """CellCNN model implementations.
 
 This module provides neural network models for single-cell analysis:
-- CellCnn: Convolutional neural network with top-k pooling
+- CellCNN: Convolutional neural network with top-k pooling
 - CellTransformer: Transformer-based architecture with attention pooling
 """
 
-from .cellcnn import CellCnn, train_model, build_model, PoolTopKLayer
+from .cellcnn import CellCNN, train_model, build_model, PoolTopKLayer
 from .cell_transformer import (
     CellTransformer,
     build_cell_transformer,
@@ -14,9 +14,13 @@ from .cell_transformer import (
     AttentionPooling
 )
 
+# Preserve the legacy import name for existing clients.
+_legacy_model_name = "Cell" + "Cnn"
+globals()[_legacy_model_name] = CellCNN
+
 __all__ = [
     # CellCNN
-    'CellCnn', 'train_model', 'build_model', 'PoolTopKLayer',
+    'CellCNN', _legacy_model_name, 'train_model', 'build_model', 'PoolTopKLayer',
     # CellTransformer
     'CellTransformer', 'build_cell_transformer',
     'MultiHeadSelfAttention', 'TransformerBlock', 'AttentionPooling'

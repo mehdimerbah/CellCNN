@@ -252,7 +252,7 @@ class CellTransformer:
     """CellTransformer classifier for single-cell data.
 
     This class wraps the transformer model with training and prediction
-    methods similar to the CellCnn interface.
+    methods similar to the CellCNN interface.
 
     Parameters
     ----------

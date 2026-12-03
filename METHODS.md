@@ -6,7 +6,7 @@ The workspace contains 20 gated NK flow-cytometry samples with binary sample lab
 
 ## NK phenotype prediction
 
-CellCnn samples bags of cells from each specimen and learns convolutional filters followed by top-k pooling. The FCS training script holds out 20% of specimens, and each prediction pools cells within one specimen. For the December 2025 runs, the saved confusion matrices account for 16 training and four test specimens. The [run table](results/nk/cellcnn_runs.csv) includes training and test metrics, parameters and confusion matrix counts. The current CLI reads all 37 markers from the checked-in row-format manifest. The historical metrics files do not record the input marker count.
+CellCNN samples bags of cells from each specimen and learns convolutional filters followed by top-k pooling. The FCS training script holds out 20% of specimens, and each prediction pools cells within one specimen. For the December 2025 runs, the saved confusion matrices account for 16 training and four test specimens. The [run table](results/nk/cellcnn_runs.csv) includes training and test metrics, parameters and confusion matrix counts. The current CLI reads all 37 markers from the checked-in row-format manifest. The historical metrics files do not record the input marker count.
 
 The original classical classifier notebook split pooled cells and fit transformations on the pooled data. The newer optimization script splits by specimen for the final test, but its scaler and PCA are still fit before the split, and its internal search does not group by specimen. Treat those experiments as exploratory. Held-out specimen evaluation requires preprocessing fit inside each training fold.
 

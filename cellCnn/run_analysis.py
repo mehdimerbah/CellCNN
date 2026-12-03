@@ -1,6 +1,6 @@
 """ Copyright 2016-2017 ETH Zurich, Eirini Arvaniti and Manfred Claassen.
 
-This module supports a CellCnn analysis from the command line.
+This module supports a CellCNN analysis from the command line.
 
 """
 
@@ -15,7 +15,7 @@ import tensorflow as tf
 from sklearn.model_selection import StratifiedKFold, KFold
 from cellCnn.utils import get_data, save_results, mkdir_p, get_selected_cells
 from cellCnn.plotting import plot_results, plot_filters, discriminative_filters
-from cellCnn.model import CellCnn
+from cellCnn.model import CellCNN
 
 logging.basicConfig(
     format="%(asctime)s - %(name)s:%(lineno)d - %(levelname)s - %(message)s",
@@ -161,8 +161,8 @@ def main():
         args.per_sample = True
 
     if not args.load_results:
-        # run CellCnn
-        model = CellCnn(ncell=args.ncell,
+        # run CellCNN
+        model = CellCNN(ncell=args.ncell,
                         nsubset=args.nsubset,
                         per_sample=args.per_sample,
                         subset_selection=args.subset_selection,

@@ -4,7 +4,7 @@ Copyright 2016-2017 ETH Zurich, Eirini Arvaniti and Manfred Claassen.
 Modified by Jan T. Schleicher, 2022
 Integrated into CellCNN package, 2024
 
-This module contains functions for plotting the results of a CellCnn analysis.
+This module contains functions for plotting the results of a CellCNN analysis.
 """
 
 import os
@@ -37,12 +37,12 @@ def plot_results(results, samples, phenotypes, labels, outdir, projection_data=N
                  stat_test=None, log_yscale=False,
                  group_a='group A', group_b='group B', group_names=None, tsne_ncell=10000,
                  regression=False, show_filters=True):
-    """Plot the results of a CellCnn analysis.
+    """Plot the results of a CellCNN analysis.
 
     Parameters
     ----------
     results : dict
-        Dictionary containing the results of a CellCnn analysis.
+        Dictionary containing the results of a CellCNN analysis.
     samples : list of np.ndarray
         Samples from which to visualize the selected cell populations.
     phenotypes : list
@@ -202,7 +202,7 @@ def discriminative_filters(results, outdir, filter_diff_thres, show_filters=True
     Parameters
     ----------
     results : dict
-        Dictionary containing CellCnn results with filter_diff or filter_tau.
+        Dictionary containing CellCNN results with filter_diff or filter_tau.
     outdir : str
         Output directory for plots.
     filter_diff_thres : float
@@ -271,12 +271,12 @@ def discriminative_filters(results, outdir, filter_diff_thres, show_filters=True
 
 
 def plot_filters(results, labels, outdir):
-    """Plot filter weights from CellCnn results.
+    """Plot filter weights from CellCNN results.
 
     Parameters
     ----------
     results : dict
-        Dictionary containing CellCnn results with filter weights.
+        Dictionary containing CellCNN results with filter weights.
     labels : list
         Names of measured markers.
     outdir : str

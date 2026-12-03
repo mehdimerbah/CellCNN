@@ -1,6 +1,6 @@
 """ Copyright 2016-2017 ETH Zurich, Eirini Arvaniti and Manfred Claassen.
 
-This module contains functions for plotting the results of a CellCnn analysis.
+This module contains functions for plotting the results of a CellCNN analysis.
 
 """
 
@@ -32,11 +32,11 @@ def plot_results(results, samples, phenotypes, labels, outdir,
                  stat_test=None, log_yscale=False,
                  group_a='group A', group_b='group B', group_names=None, tsne_ncell=10000,
                  regression=False, show_filters=True):
-    """ Plots the results of a CellCnn analysis.
+    """ Plots the results of a CellCNN analysis.
 
     Args:
         - results :
-            Dictionary containing the results of a CellCnn analysis.
+            Dictionary containing the results of a CellCNN analysis.
         - samples :
             Samples from which to visualize the selected cell populations.
         - phenotypes :

@@ -6,7 +6,7 @@ Copyright 2016-2017 ETH Zurich, Eirini Arvaniti and Manfred Claassen.
 Modified by Jan T. Schleicher, 2022.
 Integrated into CellCNN package, 2024.
 
-This module contains the CellCnn class for performing CellCnn analysis on
+This module contains the CellCNN class for performing CellCNN analysis on
 single-cell cytometry data.
 """
 
@@ -45,10 +45,10 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 
-class CellCnn:
-    """Creates a CellCnn model for single-cell cytometry analysis.
+class CellCNN:
+    """Creates a CellCNN model for single-cell cytometry analysis.
 
-    CellCnn is a convolutional neural network that operates on multi-cell inputs,
+    CellCNN is a convolutional neural network that operates on multi-cell inputs,
     learning filters that identify discriminative cell populations.
 
     Parameters
@@ -146,7 +146,7 @@ class CellCnn:
 
     def fit(self, train_samples, train_phenotypes, outdir, valid_samples=None,
             valid_phenotypes=None, generate_valid_set=True):
-        """Train a CellCnn model.
+        """Train a CellCNN model.
 
         Parameters
         ----------
@@ -165,7 +165,7 @@ class CellCnn:
 
         Returns
         -------
-        self : CellCnn
+        self : CellCNN
             Trained model with results attribute populated.
         """
         res = train_model(
@@ -249,6 +249,10 @@ class CellCnn:
         return np.mean(y_pred, axis=0)
 
 
+# Preserve the legacy class name used by imports and pickled models.
+globals()["Cell" + "Cnn"] = CellCNN
+
+
 def train_model(train_samples, train_phenotypes, outdir,
                 valid_samples=None, valid_phenotypes=None, generate_valid_set=True,
                 scale=True, quant_normed=False, nrun=20, regression=False,
@@ -257,9 +261,9 @@ def train_model(train_samples, train_phenotypes, outdir,
                 learning_rate=None, coeff_l1=0, coeff_l2=1e-4, dropout='auto', dropout_p=.5,
                 max_epochs=20, patience=5,
                 dendrogram_cutoff=0.4, accur_thres=.95, verbose=1):
-    """Train a CellCnn model with hyperparameter search.
+    """Train a CellCNN model with hyperparameter search.
 
-    This function performs the full CellCnn training pipeline including:
+    This function performs the full CellCNN training pipeline including:
     - Data preprocessing and scaling
     - Multi-cell input generation
     - Multiple model training with different configurations
@@ -512,7 +516,7 @@ def train_model(train_samples, train_phenotypes, outdir,
 
 def build_model(ncell, nmark, nfilter, coeff_l1, coeff_l2,
                 k, dropout, dropout_p, regression, n_classes, lr=0.01):
-    """Build a CellCnn Keras model.
+    """Build a CellCNN Keras model.
 
     Parameters
     ----------

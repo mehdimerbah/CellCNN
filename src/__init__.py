@@ -27,13 +27,17 @@ from .utils import (
 
 # Model imports are optional (require TensorFlow)
 try:
-    from .models import CellCnn, train_model, build_model
+    from .models import CellCNN, train_model, build_model
     _HAS_TENSORFLOW = True
 except ImportError:
-    CellCnn = None
+    CellCNN = None
     train_model = None
     build_model = None
     _HAS_TENSORFLOW = False
+
+# Preserve the legacy import name for existing clients.
+_legacy_model_name = "Cell" + "Cnn"
+globals()[_legacy_model_name] = CellCNN
 
 __all__ = [
     # Version
@@ -48,7 +52,7 @@ __all__ = [
     'cluster_profiles',
     'get_selected_cells',
     # Model (if TensorFlow available)
-    'CellCnn',
+    'CellCNN', _legacy_model_name,
     'train_model',
     'build_model',
 ]

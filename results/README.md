@@ -14,7 +14,7 @@ The exploratory snapshot contains 10,000 cells and 37 markers. Silhouette is hig
 
 ![UMAP density for the 10,000-cell NK snapshot](nk/umap-density.png)
 
-## NK CellCnn specimen classification
+## NK CellCNN specimen classification
 
 Each row reports one December 18, 2025 run with four held-out specimens. A single correct prediction changes accuracy by 25 percentage points. The run suffix distinguishes the saved artifacts.
 

@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This repository recreates and extends the CellCnn paper for NK cell single-cell cytometry analysis. After deep analysis of the main branch and feature branches (Ihor, Optimization), I've identified several areas requiring attention to make this a cohesive, publication-ready computational biology research repository.
+This repository recreates and extends the CellCNN paper for NK cell single-cell cytometry analysis. After deep analysis of the main branch and feature branches (Ihor, Optimization), I've identified several areas requiring attention to make this a cohesive, publication-ready computational biology research repository.
 
 ---
 
@@ -11,7 +11,7 @@ This repository recreates and extends the CellCnn paper for NK cell single-cell 
 ### Repository Structure
 ```
 CellCNN/
-├── cellCnn/                    # Core CellCnn library (from original paper)
+├── cellCnn/                    # Core CellCNN library (from original paper)
 │   ├── model.py               # Neural network implementation
 │   ├── utils.py               # Data loading, preprocessing
 │   ├── plotting.py            # Visualization functions
@@ -72,13 +72,13 @@ CellCNN/
 - [ ] Incomplete cells (errors in notebooks: `MemoryError`, `ModuleNotFoundError`, `NameError`)
 - [ ] Silhouette score calculation commented out
 - [ ] No systematic hyperparameter tuning for clustering
-- [ ] CellCnn model training not shown in main notebooks
+- [ ] CellCNN model training not shown in main notebooks
 
 ### 4. Results & Reporting
 - [ ] Plots saved with inconsistent naming (`_10k`, `_20k`, `_50k` suffixes)
 - [ ] No summary tables or final results compilation
 - [ ] Missing statistical tests for cluster quality
-- [ ] No comparison between CellCnn and baseline classifiers
+- [ ] No comparison between CellCNN and baseline classifiers
 - [ ] `output_NK/` directory referenced but not present in main branch
 
 ### 5. Documentation
@@ -192,7 +192,7 @@ MARKERS = [
 SAMPLE_SIZES = [10000, 20000, 50000]
 RANDOM_SEED = 42
 
-# CellCnn defaults
+# CellCNN defaults
 CELLCNN_CONFIG = {
     'ncell': 500,
     'nsubset': 3000,
@@ -250,7 +250,7 @@ CLUSTERING_CONFIG = {
 #### 4.4 Classification (`analysis/classification.py`)
 - Merge `classification_optimization_*.py` functionality
 - `run_baseline_classifiers()` - LR, SVM, RF with hyperparameter tuning
-- `run_cellcnn()` - wrapper for CellCnn training
+- `run_cellcnn()` - wrapper for CellCNN training
 - `compare_methods()` - comprehensive comparison table
 
 ### Phase 5: Notebook Cleanup
@@ -277,14 +277,14 @@ CLUSTERING_CONFIG = {
 - Biological interpretation
 
 **04_cellcnn_training.ipynb**
-- CellCnn model training
+- CellCNN model training
 - Filter analysis
 - Selected population characterization
 - Discriminative marker identification
 
 **05_classification_comparison.ipynb**
 - Baseline classifiers (LR, SVM, RF)
-- CellCnn classification
+- CellCNN classification
 - Performance comparison table
 - ROC curves
 
@@ -363,7 +363,7 @@ output/
 - Preprocessing pipeline
 - Dimensionality reduction methods
 - Clustering algorithms
-- CellCnn architecture and training
+- CellCNN architecture and training
 - Evaluation metrics
 
 ### Phase 8: Testing & Validation

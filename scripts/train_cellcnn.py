@@ -305,7 +305,7 @@ def main():
     logger.info(f"Test samples: {len(test_samples)}")
 
     # Import and create CellCNN model
-    from src.models import CellCnn
+    from src.models import CellCNN
 
     logger.info("\n=== CellCNN Parameters ===")
     logger.info(f"ncell: {args.ncell}")
@@ -314,7 +314,7 @@ def main():
     logger.info(f"regression: {args.regression}")
     logger.info(f"scale: {args.scale}")
 
-    model = CellCnn(
+    model = CellCNN(
         ncell=args.ncell,
         nsubset=args.nsubset,
         nrun=args.nrun,
